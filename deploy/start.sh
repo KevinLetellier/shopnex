@@ -28,6 +28,19 @@ if [ -z "$BETTER_AUTH_SECRET" ] && [ -s "$legacy" ]; then export BETTER_AUTH_SEC
 
 export PUBLIC_PORT="${PORT:-3000}" ADMIN_PORT=3001 STOREFRONT_PORT=4321
 
+# Uploaded files (when no S3 storage is configured) go on the /data volume, so a recreated container keeps them.
+# FILES_DIR alone defaults to `.data/files` relative to the admin app, which is inside the container. Installs that
+# already have files there (a volume mounted on that folder) keep using it.
+if [ -z "$FILES_DIR" ]; then
+  legacy_files=apps/admin-ui/.data/files
+  if [ -d "$legacy_files" ] && [ -n "$(ls -A "$legacy_files" 2>/dev/null)" ]; then
+    export FILES_DIR="$PWD/$legacy_files"
+    echo "Uploaded files are kept in $FILES_DIR (inside the container unless a volume is mounted there). Set FILES_DIR=${DATA_DIR:-/data}/files and move them to keep them across redeploys." >&2
+  else
+    export FILES_DIR="${DATA_DIR:-/data}/files"
+  fi
+fi
+
 # DOMAIN turns on Caddy's automatic HTTPS (ports 80 and 443 must reach this container). Certificates
 # are kept on the /data volume so restarts don't request new ones.
 if [ -n "$DOMAIN" ]; then

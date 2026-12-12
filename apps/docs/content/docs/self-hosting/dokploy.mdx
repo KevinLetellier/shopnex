@@ -126,7 +126,7 @@ Change `SHOPNEX_VERSION` in **Environment** to the new release tag and click **D
 
 ### Back up
 
-Two volumes hold your data: `db` (Postgres) and `shopnex_data`. The secret that encrypts provider keys, SMTP passwords and storage credentials lives in `shopnex_data`, so back up both together. A database restored without the same secret keeps its rows, but saved keys can't be read and must be entered again. Dokploy can schedule database backups to S3-compatible storage; see its documentation.
+Two volumes hold your data: `db` (Postgres) and `shopnex_data`. The secret that encrypts provider keys, SMTP passwords and storage credentials lives in `shopnex_data`, and so do uploaded files (`/data/files`) unless you use S3 storage, so back up both together. A database restored without the same secret keeps its rows, but saved keys can't be read and must be entered again. Dokploy can schedule database backups to S3-compatible storage; see its documentation.
 
 ### Optional: CJ Dropshipping
 

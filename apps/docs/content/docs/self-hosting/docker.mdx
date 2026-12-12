@@ -20,7 +20,7 @@ docker run -p 3000:3000 \
   shopnex
 ```
 
-The image generates `SHOPNEX_SECRET` into `/data` if you don't set one, so keep that volume.
+The image generates `SHOPNEX_SECRET` into `/data` if you don't set one, and keeps uploaded files in `/data/files` (unless you configure S3 storage), so keep that volume.
 
 On start, `deploy/start.sh`:
 
